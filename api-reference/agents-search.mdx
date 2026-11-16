@@ -1,0 +1,6 @@
+---
+title: "Search doctors"
+openapi: "openapi.json POST /agents/search"
+---
+
+Supports filters.name with optional location, practice group and contact-availability filters. Name matches are candidates, not confirmed identities. Acquires contacts and available business addresses for 1 credit per new record; owned records are free. Save and reuse the same UUID Idempotency-Key and body after a timeout.

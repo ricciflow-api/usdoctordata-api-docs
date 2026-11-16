@@ -1,0 +1,29 @@
+---
+title: "Quickstart"
+description: "Get contact details in one request."
+---
+
+Create a key in [API settings](https://usdoctordata.com/dashboard/api/keys) on Growth or Pro. Store it as an environment variable.
+
+Save a UUID and the exact request body before calling a billable endpoint. This example retrieves up to 25 California doctors and permits at most 25 credits:
+
+```bash
+export USDOCTORDATA_API_KEY='your-key'
+# Generate once; save this value and the body for retries.
+export REQUEST_ID="$(python3 -c 'import uuid; print(uuid.uuid4())')"
+curl --fail-with-body https://usdoctordata.com/api/v3/agents/search \
+  -H "Authorization: Bearer $USDOCTORDATA_API_KEY" \
+  -H "Idempotency-Key: $REQUEST_ID" \
+  -H 'Content-Type: application/json' \
+  --data '{"filters":{"state":"CA","mustHave":["phone"]},"limit":25,"max_credits":25}'
+```
+
+The response contains `records`, `credits`, `request_id`, `snapshot_id` and `next_cursor`. Contact fields are returned directly; unavailable fields are null.
+
+Use `/brokerages/search` for Medicare-linked practice groups; 25 new records require at most 50 credits.
+
+For the next page, keep the filters, limit and `exclude_owned` unchanged, pass `next_cursor` as `cursor`, and save a new request ID for that new page. Retrying an existing page uses its original ID and body. Cursors last 24 hours from the first page and remain pinned to that snapshot.
+
+Optional: call `POST /agents/count` or `POST /agents/preview` first. Those calls cost zero record credits. Preview IDs can be passed directly to `POST /agents/lookup`.
+
+On a timeout, retry the identical request or call `GET /requests/{request_id}`. Never generate a new key just because the response was lost.

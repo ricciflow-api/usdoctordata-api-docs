@@ -1,0 +1,116 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "name": "US Doctor Data",
+  "description": "Search doctors and Medicare-linked practice groups, estimate credits, recover requests, and export records.",
+  "colors": {
+    "primary": "#3934B8",
+    "dark": "#A7A5FA",
+    "light": "#4540C4"
+  },
+  "logo": {
+    "light": "https://usdoctordata.com/brand/wordmark.svg",
+    "dark": "https://usdoctordata.com/brand/wordmark-dark.svg",
+    "href": "https://usdoctordata.com"
+  },
+  "favicon": "https://usdoctordata.com/favicon.ico",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Guides",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "index",
+              "quickstart",
+              "authentication",
+              "plans-and-credits",
+              "data-quality",
+              "rate-limits",
+              "search-and-recovery"
+            ]
+          },
+          {
+            "group": "Workflows",
+            "pages": [
+              "workflows/unlock",
+              "workflows/export",
+              "integrations/mcp",
+              "integrations/agent-skills",
+              "webhooks",
+              "errors"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "API reference",
+        "groups": [
+          {
+            "group": "Doctors",
+            "pages": [
+              "api-reference/agents-search",
+              "api-reference/agents-lookup",
+              "api-reference/agents-count",
+              "api-reference/agents-preview"
+            ]
+          },
+          {
+            "group": "Practice groups",
+            "pages": [
+              "api-reference/brokerages-search",
+              "api-reference/brokerages-lookup",
+              "api-reference/brokerages-count",
+              "api-reference/brokerages-preview"
+            ]
+          },
+          {
+            "group": "Account and exports",
+            "pages": [
+              "api-reference/v3-coverage",
+              "api-reference/locations",
+              "api-reference/account",
+              "api-reference/usage",
+              "api-reference/request-recovery",
+              "api-reference/create-export",
+              "api-reference/export-status",
+              "api-reference/export-download",
+              "api-reference/export-cancel"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [
+      {
+        "label": "Dashboard",
+        "href": "https://usdoctordata.com/dashboard"
+      }
+    ],
+    "primary": {
+      "type": "button",
+      "label": "Get an API key",
+      "href": "https://usdoctordata.com/dashboard/api/keys"
+    }
+  },
+  "footer": {
+    "links": [
+      {
+        "items": [
+          {
+            "label": "Terms of Service",
+            "href": "https://usdoctordata.com/terms"
+          }
+        ]
+      }
+    ]
+  },
+  "api": {
+    "playground": {
+      "display": "interactive"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+---
+title: "Coverage and data quality"
+description: "Interpret doctor inclusion, contact coverage, license fields and Medicare group affiliations."
+---
+
+Use [catalog coverage](https://usdoctordata.com/api/v3/coverage) for the active release. State packs use the primary practice location across all 50 states and Washington, DC. MD/DO physicians and other qualifying doctor professions are labeled separately. Degree-dependent professions need independent evidence. Specialty slices can overlap.
+
+NPPES reports NPI, practice location, telephone, fax and self-reported license identifiers. An NPI does not establish current state licensure. A separately dated board determination is required for active license status. Practice phone lines may be shared. Fax and electronic exchange endpoints are separate from ordinary outreach email.
+
+A Medicare-linked practice group reflects a documented group affiliation. An individual may have several affiliations. A geocoded county reflects the practice street address. Keep source dates and location attribution with exported records. Account suppressions apply to search, retrieval, recovery and downloads. Review [usage terms](https://usdoctordata.com/terms) before using the data.
+
+Delivered individual records in paid search, lookup, recovery and JSON exports include `npi`, `primary_profession`, `primary_taxonomy_code`, `specialty` and `practice_fax`. A missing fax stays null. Standard CSV exports include the same fields. CRM-specific exports retain their existing import columns. Free API previews withhold contact values. Practice groups retain their organization identities.

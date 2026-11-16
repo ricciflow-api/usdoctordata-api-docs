@@ -1,0 +1,12 @@
+# US Doctor Data developer documentation
+
+V3 is available for Growth and Pro accounts.
+Base URL: https://usdoctordata.com/api/v3
+MCP: https://usdoctordata.com/api/mcp
+REST v3 and MCP: Growth and Pro.
+Direct search/lookup: doctors 1 credit, practice groups 2; already-owned records cost zero.
+Free record-credit operations: count, preview, coverage, locations, account, usage, request recovery, job status, cancellation and repeat download.
+Every API is rate-limited; account REST/MCP limit 60 requests/minute; Growth 10k and Pro 100k successful/in-flight requests per UTC month.
+Billable POST: saved UUID Idempotency-Key header and max_credits body. Reuse both exactly on retries.
+Contact fields are format-checked, not deliverability or consent guarantees.
+See /quickstart, /plans-and-credits, /rate-limits and the audience-specific API references.

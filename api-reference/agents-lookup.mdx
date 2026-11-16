@@ -1,0 +1,6 @@
+---
+title: "Lookup doctors"
+openapi: "openapi.json POST /agents/lookup"
+---
+
+Look up up to 100 existing record IDs, or supply name with optional filters and a limit (default 25, maximum 100). Name matching is a case-insensitive literal substring and can return multiple candidates. Preview with filters.name before spending. Each new doctor record costs 1 credit; owned records are free. Returned records include available business addresses. Save and reuse the same UUID Idempotency-Key and body after a timeout. See [name lookup](/search-and-recovery#look-up-a-doctor-by-name).
