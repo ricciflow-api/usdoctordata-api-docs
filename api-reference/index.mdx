@@ -1,0 +1,38 @@
+---
+title: "API reference"
+description: "All v3 endpoints, grouped by audience."
+---
+
+Base URL `https://usdoctordata.com/api/v3`. Authenticate with a Bearer key from [API settings](https://usdoctordata.com/dashboard/api/keys). New doctor records cost 1 credit and practice group records cost 2; already-owned records are free. Billable endpoints require a saved UUID `Idempotency-Key`. Paths use `agents` for individual doctors and `brokerages` for documented practice groups.
+
+## Doctors
+
+| Endpoint | Description |
+| --- | --- |
+| [`POST /agents/search`](/api-reference/agents-search) | Search doctors by filters and return contact records directly. |
+| [`POST /agents/lookup`](/api-reference/agents-lookup) | Retrieve up to 100 records by ID, or match candidates by name. |
+| [`POST /agents/count`](/api-reference/agents-count) | Estimate matching records and credit cost for free. |
+| [`POST /agents/preview`](/api-reference/agents-preview) | List masked rows with availability flags for free. |
+
+## Practice groups
+
+| Endpoint | Description |
+| --- | --- |
+| [`POST /brokerages/search`](/api-reference/brokerages-search) | Search practice groups by filters and return contact records directly. |
+| [`POST /brokerages/lookup`](/api-reference/brokerages-lookup) | Retrieve up to 100 group records by ID. |
+| [`POST /brokerages/count`](/api-reference/brokerages-count) | Estimate matching groups and credit cost for free. |
+| [`POST /brokerages/preview`](/api-reference/brokerages-preview) | List masked group rows with availability flags for free. |
+
+## Account and exports
+
+| Endpoint | Description |
+| --- | --- |
+| [`GET /coverage`](/api-reference/v3-coverage) | Published catalog coverage and credit costs. Public. |
+| [`GET /locations`](/api-reference/locations) | Find counties, cities and ZIPs in the snapshot. Public. |
+| [`GET /account`](/api-reference/account) | Plan, credit balance and request limits. |
+| [`GET /usage`](/api-reference/usage) | Requests used in the current UTC month. |
+| [`GET /requests/{id}`](/api-reference/request-recovery) | Recover the result of a timed-out billable request. |
+| [`POST /exports`](/api-reference/create-export) | Queue an asynchronous export of up to 5,000 records. |
+| [`GET /exports/{id}`](/api-reference/export-status) | Check export status and credit settlement. |
+| [`GET /exports/{id}/download`](/api-reference/export-download) | Download a prepared JSON or CSV export. |
+| [`POST /exports/{id}/cancel`](/api-reference/export-cancel) | Cancel queued export work without spending credits. |

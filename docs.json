@@ -48,6 +48,12 @@
         "tab": "API reference",
         "groups": [
           {
+            "group": "Overview",
+            "pages": [
+              "api-reference/index"
+            ]
+          },
+          {
             "group": "Doctors",
             "pages": [
               "api-reference/agents-search",
