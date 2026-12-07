@@ -2,6 +2,11 @@
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
   "name": "US Doctor Data",
+  "seo": {
+    "metatags": {
+      "canonical": "https://usdoctordata.com/docs"
+    }
+  },
   "description": "Search doctors and Medicare-linked practice groups, estimate credits, recover requests, and export records.",
   "colors": {
     "primary": "#3934B8",

@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import SwaggerParser from '@apidevtools/swagger-parser';
 import { compile } from '@mdx-js/mdx';
 const config=JSON.parse(fs.readFileSync('docs.json','utf8'));
+// Mintlify appends each page path to the configured base, including for index pages.
+assert.equal(config.seo?.metatags?.canonical, 'https://usdoctordata.com/docs',
+  'Keep the public /docs base in the Mintlify canonical URL without a trailing slash');
 const specs={};
 for(const name of ['openapi.json']) {
   await SwaggerParser.validate(name);
